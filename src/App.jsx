@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import ParticleRays from "./components/ParticleRays";
+import { CrowdCanvas } from "./components/ui/skiper-ui/crowdCanvas";
+import { LuRefreshCw } from "react-icons/lu";
 
 function App() {
   const [quote, setQuote] = useState(null);
@@ -23,36 +24,38 @@ function App() {
 
   return (
     <>
-      <div style={{ width: "100%", height: "100%", position: "relative" }}>
-        <ParticleRays
-          color="#ff4d3d"
-          particleColor="#ff9270"
-          angle={0}
-          spread={1}
-          particleCount={16500}
-          sparkle={1}
-          rippleStrength={1}
-          intro
-          intensity={1}
-          length={1}
-          originX={0.5}
-          rayCount={12}
-          particleSize={1}
-          speed={1}
-          hoverRadius={0.16}
-          rippleSpeed={1}
-          introDuration={1.6}
-          lightMode={false}
-        />
-        <div className="bg-[color-mix(in_oklab,#525252,transparent)] backdrop-filter-[blur(24px)] text-white shadow-sm w-full max-w-[688px] p-[1.5rem] rounded-md absolute top-[40%] right-[30%]">
-          <div>
-            <p className="text-2xl text-center font-bold italic">
-              {quote?.content}
-            </p>
-          </div>
-          <div>
-            <button>Refresh</button>
-            <p>{quote?.author?.name}</p>
+      <div className="billboard-building-bg relative h-screen w-screen overflow-hidden">
+        <CrowdCanvas src="/images/all-peeps.png" rows={15} cols={7} />
+        <div className="flex justify-center">
+          <div className="pointer-events-auto relative flex min-h-[230px] h-auto md:h-[230px] w-full md:w-fit min-w-0 sm:min-w-[360px] max-w-[92vw] flex-col justify-between rounded-2xl border-2 border-neutral-300/80 bg-[color-mix(in_oklab,#18181b_88%,transparent)] p-4 sm:p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300">
+            <span className="absolute left-3 top-3 h-2 w-2 rounded-full bg-neutral-400/70" />
+            <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-neutral-400/70" />
+            <span className="absolute bottom-3 left-3 h-2 w-2 rounded-full bg-neutral-400/70" />
+            <span className="absolute bottom-3 right-3 h-2 w-2 rounded-full bg-neutral-400/70" />
+            <div className="flex items-center justify-between gap-4 sm:gap-8 text-[11px] uppercase tracking-[0.22em] text-neutral-400">
+              <span>Quote Board</span>
+              <span className="rounded bg-white/10 px-2 py-0.5 text-neutral-200">
+                Live
+              </span>
+            </div>
+            <div className="my-3 flex flex-1 items-center justify-center px-1 sm:px-2">
+              <p className="max-w-[65ch] text-center text-base sm:text-lg md:text-xl font-bold italic leading-snug text-neutral-50">
+                “{quote?.content}”
+              </p>
+            </div>
+            <div className="flex items-center justify-between gap-3 sm:gap-8 border-t border-white/15 pt-3">
+              <button
+                type="button"
+                onClick={getQuote}
+                title="Refresh quote"
+                className="shrink-0 cursor-pointer text-xl font-semibold text-white transition hover:animate-spin"
+              >
+                <LuRefreshCw />
+              </button>
+              <p className="truncate text-xs sm:text-sm font-medium text-neutral-300">
+                — {quote?.author?.name}
+              </p>
+            </div>
           </div>
         </div>
       </div>
