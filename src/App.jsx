@@ -5,17 +5,20 @@ import { LuRefreshCw } from "react-icons/lu";
 
 function App() {
   const [quote, setQuote] = useState(null);
+  const API = "https://api.quotable.kurokeita.dev/api/quotes/random";
 
   const getQuote = async () => {
-    const API = "https://api.quotable.kurokeita.dev/api/quotes/random";
+    try {
+      const response = await axios(API);
 
-    const response = await axios(API);
+      // console.log(response);
 
-    console.log(response?.data?.quote);
+      const quoteData = response?.data?.quote;
 
-    const quoteData = response?.data?.quote;
-
-    setQuote(quoteData);
+      setQuote(quoteData);
+    } catch (error) {
+      // console.log(error);
+    }
   };
 
   useEffect(() => {
@@ -27,7 +30,7 @@ function App() {
       <div className="billboard-building-bg relative h-screen w-screen overflow-hidden">
         <CrowdCanvas src="/images/all-peeps.png" rows={15} cols={7} />
         <div className="flex justify-center">
-          <div className="pointer-events-auto relative flex min-h-[230px] h-auto md:h-[230px] w-full md:w-fit min-w-0 sm:min-w-[360px] max-w-[92vw] flex-col justify-between rounded-2xl border-2 border-neutral-300/80 bg-[color-mix(in_oklab,#18181b_88%,transparent)] p-4 sm:p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300">
+          <div className="pointer-events-auto relative flex min-h-[230px] h-auto md:h-[230px] w-full md:w-fit min-w-0 sm:min-w-[360px] max-w-[92vw] flex-col justify-between rounded-2xl rounded-t-none border-2 border-neutral-300/80 border-t-0 bg-[color-mix(in_oklab,#18181b_88%,transparent)] p-5 sm:p-6 text-white shadow-[0_24px_70px_rgba(0,0,0,0.75)] backdrop-blur-xl transition-all duration-300">
             <span className="absolute left-3 top-3 h-2 w-2 rounded-full bg-neutral-400/70" />
             <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-neutral-400/70" />
             <span className="absolute bottom-3 left-3 h-2 w-2 rounded-full bg-neutral-400/70" />
@@ -48,12 +51,12 @@ function App() {
                 type="button"
                 onClick={getQuote}
                 title="Refresh quote"
-                className="shrink-0 cursor-pointer text-xl font-semibold text-white transition hover:animate-spin"
+                className="shrink-0 cursor-pointer text-xl border-none outline-none font-semibold text-white transition hover:animate-spin"
               >
                 <LuRefreshCw />
               </button>
-              <p className="truncate text-xs sm:text-sm font-medium text-neutral-300">
-                — {quote?.author?.name}
+              <p className="truncate text-xs sm:text-sm font-bold text-neutral-300">
+                {quote?.author?.name}
               </p>
             </div>
           </div>
